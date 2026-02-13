@@ -1,0 +1,12 @@
+FROM python:3.12-alpine
+
+RUN addgroup -S appgroup && adduser -S -G appgroup appuser
+
+COPY . .
+
+RUN pip install --no-cache-dir -r requirements.txt
+
+USER appuser
+
+CMD ["python", "main.py"]
+
